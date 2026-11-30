@@ -1,7 +1,9 @@
 import httpx
 import math
 
-HEADERS = {"User-Agent": "EDA-skyddsrum/0.1 ((https://github.com/RikardOledal/MCF_informator)"}
+HEADERS = {
+    "User-Agent": "EDA-skyddsrum/0.1 ((https://github.com/RikardOledal/MCF_informator)"
+}
 GEO_URL = "https://nominatim.openstreetmap.org"
 
 
@@ -9,21 +11,23 @@ GEO_URL = "https://nominatim.openstreetmap.org"
 Function for user input: address -> lat & lon
 """
 
+
 # connection to API
 def search_address(address):
     response = httpx.get(
         f"{GEO_URL}/search",
-        params = {"q": address, "format": "json", "limit": 1},
-        headers=HEADERS
+        params={"q": address, "format": "json", "limit": 1},
+        headers=HEADERS,
     )
     response.raise_for_status()
     return response.json()
+
 
 # use address from user and get lat, lon for MCF API
 def input_address(address):
     data = search_address(address)
 
-    if not data:                     # empty list
+    if not data:  # empty list
         return None, None
 
     lat = data[0]["lat"]
@@ -37,33 +41,40 @@ address closest to input lat & lon
 Using MCF (Myndigheten för Civilt Försvar) API
 """
 
+
 # calculate the bbox coords using lat & lon input
-def calculate_bbox(lon: float, lat: float, d_meter = 5000):
-    d_lat = d_meter/111320
-    d_lon = d_meter/(111320 * math.cos(math.radians(lat)))
+def calculate_bbox(lon: float, lat: float, d_meter=5000):
+    d_lat = d_meter / 111320
+    d_lon = d_meter / (111320 * math.cos(math.radians(lat)))
     return [lon - d_lon, lat - d_lat, lon + d_lon, lat + d_lat]
+
 
 # connect to MCF input
 def get_mcf_data(bbox):
     bbox_get = httpx.get(
-        "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items", # use /items to get the data
-        params = {
-        "f": "json",
-        "bbox": ",".join(map(str, bbox)), # [a,b,c,d] -> "a,b,c,d" (to give a str til the API)
-        }
+        "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items",  # use /items to get the data
+        params={
+            "f": "json",
+            "bbox": ",".join(
+                map(str, bbox)
+            ),  # [a,b,c,d] -> "a,b,c,d" (to give a str til the API)
+        },
     )
     data = bbox_get.json()
 
-    # only include skyddsrum 
+    # only include skyddsrum
     data["features"] = [
-        f for f in data.get("features", [])
+        f
+        for f in data.get("features", [])
         if f["properties"].get("statustype") == "Skyddsrum"
     ]
     bbox_get.raise_for_status()
     return data
 
-# haversine: calculate the great-circle distance between two points on a sphere from their latitudes and longitudes 
+
+# haversine: calculate the great-circle distance between two points on a sphere from their latitudes and longitudes
 # with regard to the globe beeing slimmer in towards the poles
+
 
 # help from LLM to understand haversine and how to calculate it
 def haversine(lat1, lon1, lat2, lon2):
@@ -71,10 +82,11 @@ def haversine(lat1, lon1, lat2, lon2):
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp = math.radians(lat2 - lat1)
     dl = math.radians(lon2 - lon1)
-    a = math.sin(dp/2)**2 + math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
     return 2 * R * math.asin(math.sqrt(a))
 
-def closest_skyddsrum(lat_c, lon_c, d_meter = 5000):
+
+def closest_skyddsrum(lat_c, lon_c, d_meter=5000):
 
     bbox = calculate_bbox(lon=lon_c, lat=lat_c, d_meter=d_meter)
     data = get_mcf_data(bbox)
@@ -82,7 +94,6 @@ def closest_skyddsrum(lat_c, lon_c, d_meter = 5000):
     # get features from API, empty list if empty
     features = data.get("features", [])
 
-    
     result = []
     # read lon and lat for skyddsrum in bbox area
     for f in features:
@@ -91,20 +102,23 @@ def closest_skyddsrum(lat_c, lon_c, d_meter = 5000):
 
         # calculate distance to skyddsrum from input coordinates
         distance = haversine(lat_c, lon_c, lat_s, lon_s)
-        result.append({
-            "name": f["properties"].get("name", "unknown"),
-            "lon": lon_s,
-            "lat": lat_s,
-            "distance_m": round(distance)
-        })
+        result.append(
+            {
+                "address": f["properties"].get("additionallocationdescription"),
+                "lon": lon_s,
+                "lat": lat_s,
+                "distance_m": round(distance),
+            }
+        )
 
     # return closest skyddsrum from input coordinates
     result.sort(key=lambda x: x["distance_m"])
     closest = result[:1]
     closest_lat = closest[0]["lat"]
     closest_lon = closest[0]["lon"]
+    closest_add = closest[0]["address"]
 
-    return closest_lat, closest_lon
+    return closest_lat, closest_lon, closest_add
 
 
 """
@@ -112,24 +126,27 @@ Function for getting the skyddsrum address: lat & lon -> address
 Get address from MCF function above
 """
 
+
 def search_coords(lat, lon):
     response = httpx.get(
         f"{GEO_URL}/reverse",
-        params = {"lat": lat, "lon": lon, "format": "json"},
-        headers=HEADERS
+        params={"lat": lat, "lon": lon, "format": "json"},
+        headers=HEADERS,
     )
     response.raise_for_status()
     return response.json()
 
+
 # use lat and lon to get address, later take in MCF function result
 def skyddsrum_address(lat, lon):
-    data = search_coords(lat, lon)
+    data_reverse = search_coords(lat, lon)
 
-    addr = data["address"]
-    house_nr = addr.get("house_number", "")
-    road = addr.get("road", "")
-    street = f"{road} {house_nr}".strip()
+    addr = data_reverse["address"]
+    city = (
+        addr.get("suburb")
+        or addr.get("city")
+        or addr.get("town")
+        or addr.get("municipality", "")
+    )
 
-    city = addr.get("city", "") or addr.get("suburb")
-
-    return f"{street}, {city}"
+    return city
