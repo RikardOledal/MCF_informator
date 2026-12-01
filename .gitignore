@@ -224,3 +224,9 @@ __marimo__/
 
 # LanceDB
 *data/lancedb/*
+
+#test-file json
+*.json
+
+# Logfire
+.logfire/
