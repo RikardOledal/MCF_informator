@@ -1,0 +1,103 @@
+[
+  {
+    "place_id": 165472936,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 7271371013,
+    "lat": "59.3381788",
+    "lon": "18.0570324",
+    "class": "place",
+    "type": "house",
+    "place_rank": 30,
+    "importance": 8.40184634164495e-05,
+    "addresstype": "place",
+    "name": "",
+    "display_name": "81B, Drottninggatan, Norrmalm, Norra innerstadens stadsdelsområde, Stockholm, Stockholms kommun, Stockholms län, 111 60, Sverige",
+    "address": {
+      "house_number": "81B",
+      "road": "Drottninggatan",
+      "suburb": "Norrmalm",
+      "city_district": "Norra innerstadens stadsdelsområde",
+      "city": "Stockholm",
+      "municipality": "Stockholms kommun",
+      "county": "Stockholms län",
+      "ISO3166-2-lvl4": "SE-AB",
+      "postcode": "111 60",
+      "country": "Sverige",
+      "country_code": "se"
+    },
+    "boundingbox": [
+      "59.3381288",
+      "59.3382288",
+      "18.0569824",
+      "18.0570824"
+    ]
+  },
+  {
+    "place_id": 166176420,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 6356434206,
+    "lat": "59.2998481",
+    "lon": "18.0079883",
+    "class": "place",
+    "type": "house",
+    "place_rank": 30,
+    "importance": 8.40184634164495e-05,
+    "addresstype": "place",
+    "name": "",
+    "display_name": "25, Midsommarvägen, Midsommarkransen, Hägersten-Älvsjö stadsdelsområde, Stockholm, Stockholms kommun, Stockholms län, 126 35, Sverige",
+    "address": {
+      "house_number": "25",
+      "road": "Midsommarvägen",
+      "suburb": "Midsommarkransen",
+      "city_district": "Hägersten-Älvsjö stadsdelsområde",
+      "city": "Stockholm",
+      "municipality": "Stockholms kommun",
+      "county": "Stockholms län",
+      "ISO3166-2-lvl4": "SE-AB",
+      "postcode": "126 35",
+      "country": "Sverige",
+      "country_code": "se"
+    },
+    "boundingbox": [
+      "59.2997981",
+      "59.2998981",
+      "18.0079383",
+      "18.0080383"
+    ]
+  },
+  {
+    "place_id": 174629254,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 1195584235,
+    "lat": "61.3451992",
+    "lon": "16.3668321",
+    "class": "building",
+    "type": "house",
+    "place_rank": 30,
+    "importance": 5.5574120698817694e-05,
+    "addresstype": "building",
+    "name": "",
+    "display_name": "6, Voxnavägen, Heden, Bollnäs, Bollnäs kommun, Gävleborgs län, 821 31, Sverige",
+    "address": {
+      "house_number": "6",
+      "road": "Voxnavägen",
+      "hamlet": "Heden",
+      "town": "Bollnäs",
+      "municipality": "Bollnäs kommun",
+      "county": "Gävleborgs län",
+      "ISO3166-2-lvl4": "SE-X",
+      "postcode": "821 31",
+      "country": "Sverige",
+      "country_code": "se"
+    },
+    "boundingbox": [
+      "61.3451216",
+      "61.3452557",
+      "16.3666711",
+      "16.3669932"
+    ]
+  }
+]

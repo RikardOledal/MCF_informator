@@ -1,0 +1,71 @@
+[
+  [
+    {
+      "place_id": 166077287,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "way",
+      "osm_id": 4488222,
+      "lat": "59.3326531",
+      "lon": "18.0626317",
+      "class": "highway",
+      "type": "pedestrian",
+      "place_rank": 26,
+      "importance": 0.4222375047343451,
+      "addresstype": "pedestrian",
+      "name": "Drottninggatan",
+      "display_name": "Drottninggatan, Klara, Norrmalm, Norra innerstadens stadsdelsområde, Stockholm, Stockholms kommun, Stockholms län, 111 57, Sverige",
+      "boundingbox": [
+        "59.3324272",
+        "59.3328814",
+        "18.0624033",
+        "18.0628625"
+      ]
+    }
+  ],
+  [
+    {
+      "place_id": 166089339,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "way",
+      "osm_id": 268165,
+      "lat": "59.3001162",
+      "lon": "18.0081390",
+      "class": "highway",
+      "type": "residential",
+      "place_rank": 26,
+      "importance": 0.05341735179674979,
+      "addresstype": "residential",
+      "name": "Midsommarvägen",
+      "display_name": "Midsommarvägen, Midsommarkransen, Hägersten-Älvsjö stadsdelsområde, Stockholm, Stockholms kommun, Stockholms län, 126 35, Sverige",
+      "boundingbox": [
+        "59.2996169",
+        "59.3009112",
+        "18.0040119",
+        "18.0121801"
+      ]
+    }
+  ],
+  [
+    {
+      "place_id": 174629254,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "way",
+      "osm_id": 1195584235,
+      "lat": "61.3451992",
+      "lon": "16.3668321",
+      "class": "building",
+      "type": "house",
+      "place_rank": 30,
+      "importance": 5.5574120698817694e-05,
+      "addresstype": "building",
+      "name": "",
+      "display_name": "6, Voxnavägen, Heden, Bollnäs, Bollnäs kommun, Gävleborgs län, 821 31, Sverige",
+      "boundingbox": [
+        "61.3451216",
+        "61.3452557",
+        "16.3666711",
+        "16.3669932"
+      ]
+    }
+  ]
+]
