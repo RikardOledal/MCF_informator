@@ -227,3 +227,6 @@ __marimo__/
 
 #test-file json
 *.json
+
+# Logfire
+.logfire/
