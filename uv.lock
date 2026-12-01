@@ -296,8 +296,9 @@ dependencies = [
     { name = "fastapi" },
     { name = "firecrawl" },
     { name = "lancedb" },
-    { name = "logfire", extra = ["fastapi"] },
+    { name = "logfire", extra = ["fastapi", "system-metrics", "variables"] },
     { name = "pydantic-ai" },
+    { name = "python-dotenv" },
 ]
 
 [package.metadata]
@@ -306,9 +307,9 @@ requires-dist = [
     { name = "fastapi" },
     { name = "firecrawl" },
     { name = "lancedb" },
-    { name = "logfire" },
-    { name = "logfire", extras = ["fastapi"] },
+    { name = "logfire", extras = ["fastapi", "system-metrics", "variables"], specifier = ">=6.0.1" },
     { name = "pydantic-ai" },
+    { name = "python-dotenv" },
 ]
 
 [[package]]
@@ -1662,14 +1663,10 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "ipykernel" },
-    { name = "logfire", extra = ["system-metrics", "variables"] },
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "ipykernel" },
-    { name = "logfire", extras = ["system-metrics", "variables"], specifier = ">=6.0.1" },
-]
+requires-dist = [{ name = "ipykernel" }]
 
 [[package]]
 name = "mcp"
