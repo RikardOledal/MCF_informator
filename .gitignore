@@ -224,6 +224,3 @@ __marimo__/
 
 # LanceDB
 *data/lancedb/*
-
-#
-.logfire/
