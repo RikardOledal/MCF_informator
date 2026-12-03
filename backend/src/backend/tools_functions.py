@@ -1,9 +1,13 @@
-import httpx, math, time
+import math
+import time
+
+import httpx
 
 HEADERS = {
     "User-Agent": "EDA-skyddsrum/0.1 ((https://github.com/RikardOledal/MCF_informator)"
 }
 GEO_URL = "https://nominatim.openstreetmap.org"
+MCF_URL = "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items"
 
 
 """
@@ -27,12 +31,18 @@ Function for user input: address -> lat & lon
 """
 
 
-# connection to API
+# connection to API, only searches in Sweden
 def search_address(address):
     _wait_for_nominatim()
     response = httpx.get(
         f"{GEO_URL}/search",
-        params={"q": address, "format": "json", "limit": 1},
+        params={
+            "q": address,
+            "format": "json",
+            "limit": 1,
+            "countrycodes": "se",
+            "addressdetails": 1,
+        },
         headers=HEADERS,
         timeout=10,
     )
@@ -42,14 +52,19 @@ def search_address(address):
 
 # use address from user and get lat, lon for MCF API
 def input_address(address):
+    """
+    Returns (lat, lon, display_name, exact) or None if the address can't be found.
+    exact is False when Nominatim only matched the street (class 'highway'),
+    which means the point can be anywhere along the street.
+    """
     data = search_address(address)
 
     if not data:  # empty list
-        return None, None
+        return None
 
-    lat = data[0]["lat"]
-    lon = data[0]["lon"]
-    return float(lat), float(lon)
+    hit = data[0]
+    exact = hit.get("class") != "highway"
+    return float(hit["lat"]), float(hit["lon"]), hit.get("display_name", address), exact
 
 
 """
@@ -69,14 +84,14 @@ def calculate_bbox(lon: float, lat: float, d_meter=5000):
 # connect to MCF input
 def get_mcf_data(bbox):
     bbox_get = httpx.get(
-        "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items",  # use /items to get the data
+        MCF_URL,
         params={
             "f": "json",
-            "bbox": ",".join(
-                map(str, bbox)
-            ),  # [a,b,c,d] -> "a,b,c,d" (to give a str til the API)
+            "bbox": ",".join(map(str, bbox)),  # [a,b,c,d] -> "a,b,c,d" (to give a str til the API)
         },
+        timeout=10,
     )
+    bbox_get.raise_for_status()  # check status before reading json
     data = bbox_get.json()
 
     # only include skyddsrum
@@ -85,7 +100,6 @@ def get_mcf_data(bbox):
         for f in data.get("features", [])
         if f["properties"].get("statustype") == "Skyddsrum"
     ]
-    bbox_get.raise_for_status()
     return data
 
 
@@ -104,7 +118,10 @@ def haversine(lat1, lon1, lat2, lon2):
 
 
 def closest_skyddsrum(lat_c, lon_c, d_meter=5000):
-
+    """
+    Returns (lat, lon, description, distance_m) for the closest skyddsrum,
+    or None if there is no skyddsrum within d_meter.
+    """
     bbox = calculate_bbox(lon=lon_c, lat=lat_c, d_meter=d_meter)
     data = get_mcf_data(bbox)
 
@@ -128,19 +145,13 @@ def closest_skyddsrum(lat_c, lon_c, d_meter=5000):
             }
         )
 
-    # return closest skyddsrum from input coordinates
-    result.sort(key=lambda x: x["distance_m"])
-    closest = result[:1]
-
     # If no skyddsrum in search area
-    if not closest:
-        return None, None, None
+    if not result:
+        return None
 
-    closest_lat = closest[0]["lat"]
-    closest_lon = closest[0]["lon"]
-    closest_add = closest[0]["address"]
-
-    return closest_lat, closest_lon, closest_add
+    # return closest skyddsrum from input coordinates
+    closest = min(result, key=lambda x: x["distance_m"])
+    return closest["lat"], closest["lon"], closest["address"], closest["distance_m"]
 
 
 """
@@ -161,16 +172,19 @@ def search_coords(lat, lon):
     return response.json()
 
 
-# use lat and lon to get address, later take in MCF function result
+# use lat and lon to get street address and area for the skyddsrum
 def skyddsrum_address(lat, lon):
     data_reverse = search_coords(lat, lon)
+    addr = data_reverse.get("address", {})
 
-    addr = data_reverse["address"]
-    city = (
+    street = " ".join(
+        part for part in [addr.get("road"), addr.get("house_number")] if part
+    )
+    area = (
         addr.get("suburb")
         or addr.get("city")
         or addr.get("town")
         or addr.get("municipality", "")
     )
 
-    return city
+    return ", ".join(part for part in [street, area] if part)
