@@ -1,7 +1,7 @@
 resource "azurerm_service_plan" "asp" {
   name                = "${var.project_name}-asp"
   resource_group_name = azurerm_resource_group.rg.name
-  location            = "norwayeast"
+  location            = location
   os_type             = "Linux"
   sku_name            = "B1"
 }
@@ -9,7 +9,7 @@ resource "azurerm_service_plan" "asp" {
 resource "azurerm_linux_web_app" "webapp" {
   name                = "${var.project_name}-webapp-${random_string.suffix.result}"
   resource_group_name = azurerm_resource_group.rg.name
-  location            = "norwayeast" # azurerm_resource_group.rg.location
+  location            = location 
   service_plan_id     = azurerm_service_plan.asp.id
 
   site_config {
