@@ -14,7 +14,7 @@ def _get_table():
     """Opens the LanceDB table once and reuses it on later calls."""
     return lancedb.connect(uri=VECTOR_DATABASE_PATH).open_table(TABLE_NAME)
 
-
+# Got help from LLM to write docstring
 def retrieve_mcf_documents(query: str, k: int = 4) -> str:
     """
     Search MCF's advice for private individuals in Sweden.
@@ -30,7 +30,7 @@ def retrieve_mcf_documents(query: str, k: int = 4) -> str:
         f"Title: {r['title']}\nURL: {r['url']}\nContent:\n{r['content']}" for r in results
     )
 
-
+# Got help from LLM to write docstring
 def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 5000) -> str:
     """
     Find the closest public shelter (skyddsrum) to an address in Sweden.
