@@ -17,6 +17,11 @@ class MCFArticle(LanceModel):
     content: str = embedding_model.SourceField()
     embedding: Vector(EMBEDDING_DIM) = embedding_model.VectorField()
 
+
+class prompt(BaseModel):
+    prompt: str = Field(min_length=1, description="Question from the user")
+    
+
 class RagResponse(BaseModel):
     answer: str = Field(description="Answer to the user, written in Swedish")
     sources: list[str] = Field(
