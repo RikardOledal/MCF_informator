@@ -16,3 +16,10 @@ class MCFArticle(LanceModel):
     filename: str = Field(description="Filename without .md ending")
     content: str = embedding_model.SourceField()
     embedding: Vector(EMBEDDING_DIM) = embedding_model.VectorField()
+
+class RagResponse(BaseModel):
+    answer: str = Field(description="Answer to the user, written in Swedish")
+    sources: list[str] = Field(
+        default_factory=list,
+        description="URLs of the MCF pages the answer is based on. Empty if no MCF documents were used.",
+    )
