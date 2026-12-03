@@ -1,7 +1,9 @@
 from dotenv import load_dotenv
 from lancedb.embeddings import get_registry
 from lancedb.pydantic import LanceModel, Vector
-from pydantic import BaseModel,Field
+from typing import Literal
+
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
@@ -18,9 +20,17 @@ class MCFArticle(LanceModel):
     embedding: Vector(EMBEDDING_DIM) = embedding_model.VectorField()
 
 
-class prompt(BaseModel):
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class Prompt(BaseModel):
     prompt: str = Field(min_length=1, description="Question from the user")
-    
+    history: list[ChatTurn] = Field(
+        default_factory=list, description="Earlier messages in the conversation, oldest first"
+    )
+
 
 class RagResponse(BaseModel):
     answer: str = Field(description="Answer to the user, written in Swedish")
