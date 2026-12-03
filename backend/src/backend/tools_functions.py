@@ -1,5 +1,5 @@
-import httpx, math, time
-
+import httpx
+import math
 
 HEADERS = {
     "User-Agent": "EDA-skyddsrum/0.1 ((https://github.com/RikardOledal/MCF_informator)"
@@ -11,29 +11,13 @@ GEO_URL = "https://nominatim.openstreetmap.org"
 Function for user input: address -> lat & lon
 """
 
-# took help form LLM with function
-_last_call = 0.0
-def _wait_for_nominatim():
-    global _last_call
-    wait = 1.1 - (time.monotonic() - _last_call)
-    if wait > 0:
-        time.sleep(wait)
-    _last_call = time.monotonic()
-
-
-"""
-Function for user input: address -> lat & lon
-"""
-
 
 # connection to API
 def search_address(address):
-    _wait_for_nominatim()
     response = httpx.get(
         f"{GEO_URL}/search",
         params={"q": address, "format": "json", "limit": 1},
         headers=HEADERS,
-        timeout=10,
     )
     response.raise_for_status()
     return response.json()
@@ -127,15 +111,9 @@ def closest_skyddsrum(lat_c, lon_c, d_meter=5000):
             }
         )
 
-    
     # return closest skyddsrum from input coordinates
     result.sort(key=lambda x: x["distance_m"])
     closest = result[:1]
-
-    # If no skyddsrum in search area
-    if not closest:
-        return None, None, None
-    
     closest_lat = closest[0]["lat"]
     closest_lon = closest[0]["lon"]
     closest_add = closest[0]["address"]
@@ -150,12 +128,10 @@ Get address from MCF function above
 
 
 def search_coords(lat, lon):
-    _wait_for_nominatim()
     response = httpx.get(
         f"{GEO_URL}/reverse",
         params={"lat": lat, "lon": lon, "format": "json"},
         headers=HEADERS,
-        timeout=10,
     )
     response.raise_for_status()
     return response.json()
