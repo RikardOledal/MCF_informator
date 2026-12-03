@@ -1,3 +1,5 @@
+import re
+
 from pydantic_ai import Agent
 
 from backend.data_models import ChatTurn, RagResponse
@@ -6,6 +8,8 @@ from backend.prompts import get_prompt
 from backend.tools import retrieve_closest_skyddsrum, retrieve_mcf_documents
 
 MAX_HISTORY_TURNS = 6
+# Nemotron sometimes leaks raw tool-call tags into the answer text
+TOOL_CALL_LEAK = re.compile(r"<tool_call>.*?(</tool_call>|$)", re.DOTALL)
 
 rag_agent = Agent(
     model=nvidia_model(),
@@ -19,6 +23,13 @@ rag_agent = Agent(
 def load_instructions() -> str:
     """Fetches the agent instructions from Logfire on every run."""
     return get_prompt("mcf_agent_instructions")
+
+
+@rag_agent.output_validator
+def clean_answer(output: RagResponse) -> RagResponse:
+    """Removes leaked tool-call tags from the answer before it reaches the user."""
+    output.answer = TOOL_CALL_LEAK.sub("", output.answer).strip()
+    return output
 
 
 def build_prompt(question: str, history: list[ChatTurn]) -> str:

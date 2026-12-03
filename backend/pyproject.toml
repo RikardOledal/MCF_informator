@@ -9,7 +9,7 @@ authors = [
 dependencies = [
     "lancedb",
     "pydantic-ai",
-    "fastapi",
+    "fastapi[standard]",
     "logfire[fastapi,system-metrics,variables]>=6.0.1",
     "cohere",
     "firecrawl",
