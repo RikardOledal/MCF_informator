@@ -1,5 +1,6 @@
 import math
 import time
+from functools import lru_cache
 
 import httpx
 
@@ -7,6 +8,7 @@ HEADERS = {
     "User-Agent": "EDA-skyddsrum/0.1 ((https://github.com/RikardOledal/MCF_informator)"
 }
 GEO_URL = "https://nominatim.openstreetmap.org"
+GEOCODE_CACHE_SIZE = 1024  # Nominatim usage policy asks us to cache results
 MCF_URL = "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items"
 
 
@@ -32,6 +34,8 @@ Function for user input: address -> lat & lon
 
 
 # connection to API, only searches in Sweden
+# cached so the same address is only looked up once (cache hits skip the rate limit wait)
+@lru_cache(maxsize=GEOCODE_CACHE_SIZE)
 def search_address(address):
     _wait_for_nominatim()
     response = httpx.get(
@@ -57,7 +61,8 @@ def input_address(address):
     exact is False when Nominatim only matched the street (class 'highway'),
     which means the point can be anywhere along the street.
     """
-    data = search_address(address)
+    # normalize so "Sveavägen 44" and " sveavägen 44 " share the same cache entry
+    data = search_address(" ".join(address.lower().split()))
 
     if not data:  # empty list
         return None
@@ -160,6 +165,7 @@ Get address from MCF function above
 """
 
 
+@lru_cache(maxsize=GEOCODE_CACHE_SIZE)
 def search_coords(lat, lon):
     _wait_for_nominatim()
     response = httpx.get(
