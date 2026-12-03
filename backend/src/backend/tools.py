@@ -9,12 +9,16 @@ SHELTER_INFO_URL = "https://www.mcf.se/sv/rad-till-privatpersoner/skyddsrum-utry
 SHELTER_MAP_URL = "https://gisapp.msb.se/apps/kartportal/enkel-karta_skyddsrum/"
 
 
+def _map_link(lat: float, lon: float) -> str:
+    return f"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=18/{lat}/{lon}"
+
+
 @cache
 def _get_table():
     """Opens the LanceDB table once and reuses it on later calls."""
     return lancedb.connect(uri=VECTOR_DATABASE_PATH).open_table(TABLE_NAME)
 
-# Got help from LLM to write docstring
+
 def retrieve_mcf_documents(query: str, k: int = 4) -> str:
     """
     Search MCF's advice for private individuals in Sweden.
@@ -30,25 +34,38 @@ def retrieve_mcf_documents(query: str, k: int = 4) -> str:
         f"Title: {r['title']}\nURL: {r['url']}\nContent:\n{r['content']}" for r in results
     )
 
-# Got help from LLM to write docstring
-def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 5000) -> str:
+
+def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 1000) -> str:
     """
     Find the closest public shelter (skyddsrum) to an address in Sweden.
     Use this when the user asks where the nearest shelter is and gives an address or place.
     d_meter is the search radius in meters. If nothing is found, try again with a larger radius.
-    Returns the shelter, a map link to it and source URLs to include in sources.
+    Returns the location searched from, the shelter, distance, map links and source URLs.
+    Always tell the user which location the search was made from.
     """
-    lat_a, lon_a = input_address(in_address)
-    if lat_a is None:
+    start = input_address(in_address)
+    if start is None:
         return f"Can't find address: {in_address}. Ask the user to check the spelling."
 
-    lat_c, lon_c, sky_address = closest_skyddsrum(lat_a, lon_a, d_meter=d_meter)
-    if lat_c is None:
-        return f"Can't find any skyddsrum within {d_meter} m. Try a larger search radius."
+    lat_a, lon_a, searched_from, exact = start
 
-    map_link = f"https://www.openstreetmap.org/?mlat={lat_c}&mlon={lon_c}#map=18/{lat_c}/{lon_c}"
-    return (
-        f"Closest skyddsrum: {sky_address}, {skyddsrum_address(lat_c, lon_c)}\n"
-        f"Map link to this shelter: {map_link}\n"
-        f"Sources (add to sources): {SHELTER_INFO_URL} , {SHELTER_MAP_URL}"
-    )
+    shelter = closest_skyddsrum(lat_a, lon_a, d_meter=d_meter)
+    if shelter is None:
+        return f"Can't find any skyddsrum within {d_meter} m of {searched_from}. Try a larger search radius."
+
+    lat_c, lon_c, description, distance_m = shelter
+    street_address = skyddsrum_address(lat_c, lon_c)
+
+    lines = [
+        f"Searched from: {searched_from} ({_map_link(lat_a, lon_a)})",
+        f"Closest skyddsrum: {street_address} (property: {description}), about {distance_m} m away",
+        f"Map link to the shelter: {_map_link(lat_c, lon_c)}",
+        f"Sources (add to sources): {SHELTER_INFO_URL} , {SHELTER_MAP_URL}",
+    ]
+    if not exact:
+        lines.insert(
+            0,
+            "WARNING: The exact address was not found, only the street. The start point may be "
+            "far from the user's address. Tell the user this and ask for a nearby address or landmark.",
+        )
+    return "\n".join(lines)

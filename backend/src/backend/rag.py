@@ -29,7 +29,7 @@ if __name__ == "__main__":
 
     test_questions = [
         "Hur mycket vatten behöver jag ha hemma?",
-        "Var är närmaste skyddsrum till Drottninggatan 1, Stockholm?",
+        "Var är närmaste skyddsrum till Midsommarvägen 7, Stockholm?",
     ]
     for question in test_questions:
         result = rag_agent.run_sync(question)
