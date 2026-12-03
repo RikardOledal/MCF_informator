@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 from lancedb.embeddings import get_registry
 from lancedb.pydantic import LanceModel, Vector
-from pydantic import Field
+from pydantic import BaseModel,Field
 
 load_dotenv()
 
