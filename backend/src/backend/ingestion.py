@@ -4,7 +4,7 @@ from pathlib import Path
 
 import lancedb
 
-from backend.constants import DATA_PATH, VECTOR_DATABASE_PATH
+from backend.constants import DATA_PATH, TABLE_NAME, VECTOR_DATABASE_PATH
 from backend.data_models import MCFArticle
 
 
@@ -74,7 +74,7 @@ def ingest_docs_to_vector_db(
     db_path.mkdir(parents=True, exist_ok=True)
     vector_db = lancedb.connect(uri=db_path)
 
-    table = vector_db.create_table("mcf_articles", schema=MCFArticle, mode="overwrite")
+    table = vector_db.create_table(TABLE_NAME, schema=MCFArticle, mode="overwrite")
 
     records: list[dict] = []
     md_files = sorted(input_path.glob("*.md"))
