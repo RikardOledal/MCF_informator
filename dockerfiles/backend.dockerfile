@@ -4,7 +4,6 @@ RUN pip install --no-cache-dir uv
 
 WORKDIR /app
 COPY backend backend
-COPY data/lancedb data/lancedb
 
 WORKDIR /app/backend
 RUN uv sync --no-dev
