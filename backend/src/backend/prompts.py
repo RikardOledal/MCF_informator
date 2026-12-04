@@ -7,7 +7,7 @@ import logfire
 
 FALLBACK_PROMPT = (
     "You answer questions about crisis preparedness in Sweden based on MCF's advice. "
-    "Answer in Swedish. If you don't know, say so."
+    "Answer in the same language as the user's question. If you don't know, say so."
 )
 
 
