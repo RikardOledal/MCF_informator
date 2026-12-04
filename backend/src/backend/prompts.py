@@ -1,4 +1,3 @@
-from functools import cache
 
 import threading
 from typing import Any
