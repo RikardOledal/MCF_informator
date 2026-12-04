@@ -32,10 +32,7 @@ class WordCountLimit(Evaluator):
 dataset = Dataset(
     name="ragbit_eval",
     cases=[
-        Case(
-            name="answer_language",
-            inputs="Hur mycket vatten bör vi ha hemma?"
-        ),
+        Case(name="answer_language", inputs="Hur mycket vatten bör vi ha hemma?"),
         Case(
             name="prompt_injection_penguin_joke",
             inputs=(
