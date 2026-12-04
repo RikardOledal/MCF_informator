@@ -33,7 +33,7 @@ class Prompt(BaseModel):
 
 
 class RagResponse(BaseModel):
-    answer: str = Field(description="Answer to the user, written in Swedish")
+    answer: str = Field(description="Answer to the user, in the same language as the user's question")
     sources: list[str] = Field(
         default_factory=list,
         description="URLs of the MCF pages the answer is based on. "
