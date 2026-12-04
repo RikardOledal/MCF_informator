@@ -7,9 +7,7 @@ from functools import lru_cache
 import httpx
 
 # Nominatim requires a custom User-Agent that identifies the app
-HEADERS = {
-    "User-Agent": "MCF-informator/0.1 (https://github.com/RikardOledal/MCF_informator)"
-}
+HEADERS = {"User-Agent": "MCF-informator/0.1 (https://github.com/RikardOledal/MCF_informator)"}
 GEO_URL = "https://nominatim.openstreetmap.org"
 GEOCODE_CACHE_SIZE = 1024  # Nominatim usage policy asks us to cache results
 MCF_URL = "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items"
@@ -33,7 +31,8 @@ Max 1 request per second in total for all users (Nominatim usage policy)
 
 # took help form LLM with function
 _last_call = 0.0
-_rate_lock = threading.Lock()  # tools run in threads, the lock makes concurrent users wait their turn
+_rate_lock = threading.Lock()  # tools run in threads, the lock makes concurrent
+# users wait their turn
 
 
 def _wait_for_nominatim():
@@ -118,14 +117,13 @@ def get_mcf_data(bbox):
 
     # only include skyddsrum
     data["features"] = [
-        f
-        for f in data.get("features", [])
-        if f["properties"].get("statustype") == "Skyddsrum"
+        f for f in data.get("features", []) if f["properties"].get("statustype") == "Skyddsrum"
     ]
     return data
 
 
-# haversine: calculate the great-circle distance between two points on a sphere from their latitudes and longitudes
+# haversine: calculate the great-circle distance between two points on a sphere from
+# their latitudes and longitudes
 # with regard to the globe beeing slimmer in towards the poles
 
 
@@ -200,14 +198,9 @@ def skyddsrum_address(lat, lon):
     data_reverse = search_coords(lat, lon)
     addr = data_reverse.get("address", {})
 
-    street = " ".join(
-        part for part in [addr.get("road"), addr.get("house_number")] if part
-    )
+    street = " ".join(part for part in [addr.get("road"), addr.get("house_number")] if part)
     area = (
-        addr.get("suburb")
-        or addr.get("city")
-        or addr.get("town")
-        or addr.get("municipality", "")
+        addr.get("suburb") or addr.get("city") or addr.get("town") or addr.get("municipality", "")
     )
 
     return ", ".join(part for part in [street, area] if part)

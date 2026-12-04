@@ -68,7 +68,11 @@ def chat() -> None:
                 st.error("Could not reach the assistant right now. Please try again in a moment.")
                 return
 
-        bot_message = {"role": "assistant", "content": data["answer"], "sources": data.get("sources", [])}
+        bot_message = {
+            "role": "assistant",
+            "content": data["answer"],
+            "sources": data.get("sources", []),
+        }
         st.session_state.messages.append(bot_message)
         show_message(bot_message)
 

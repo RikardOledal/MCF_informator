@@ -1,8 +1,10 @@
 import re
+from pathlib import Path
+
 from dotenv import load_dotenv
 from firecrawl import Firecrawl
+
 from backend.constants import DATA_PATH
-from pathlib import Path
 
 load_dotenv()
 
@@ -12,7 +14,8 @@ TARGET_URL = "https://www.mcf.se/sv/rad-till-privatpersoner/"
 def clean_mcf_markdown(text: str) -> str:
     r"""
     Removes soft hyphens (\u00ad) from the string.
-    Removes '## Dela sidan med andra' and '**Kakor på webbplatsen**' along with everything after them.
+    Removes '## Dela sidan med andra' and '**Kakor på webbplatsen**'
+    along with everything after them.
     Removes unnecessary whitespace at the start and end of the string.
     """
     text = text.replace("\u00ad", "")
@@ -32,9 +35,10 @@ def safe_filename(title: str) -> str:
 
 
 def scrape_mcf(
-        limit: int | None = None,
-        scrape_url: str = "https://www.mcf.se/sv/rad-till-privatpersoner/",
-        output_folder: Path | str = DATA_PATH) -> None:
+    limit: int | None = None,
+    scrape_url: str = "https://www.mcf.se/sv/rad-till-privatpersoner/",
+    output_folder: Path | str = DATA_PATH,
+) -> None:
     """
     Scrapes pages using firecrawl.
     First maps all pages (using 1 firecrawl credit)

@@ -33,6 +33,7 @@ def get_prompt(name: str, default: str = FALLBACK_PROMPT, label: str = "producti
 
 if __name__ == "__main__":
     from dotenv import load_dotenv
+
     from backend.observability import setup_logfire
 
     load_dotenv()

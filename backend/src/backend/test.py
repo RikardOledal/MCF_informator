@@ -1,4 +1,9 @@
-from backend.tools_functions import closest_skyddsrum, input_address, search_address, skyddsrum_address
+from backend.tools_functions import (
+    closest_skyddsrum,
+    input_address,
+    search_address,
+    skyddsrum_address,
+)
 
 
 def test_get_address(address, d_meter=1000):

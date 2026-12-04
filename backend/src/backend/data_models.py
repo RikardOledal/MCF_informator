@@ -1,8 +1,8 @@
+from typing import Literal
+
 from dotenv import load_dotenv
 from lancedb.embeddings import get_registry
 from lancedb.pydantic import LanceModel, Vector
-from typing import Literal
-
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -36,5 +36,6 @@ class RagResponse(BaseModel):
     answer: str = Field(description="Answer to the user, written in Swedish")
     sources: list[str] = Field(
         default_factory=list,
-        description="URLs of the MCF pages the answer is based on. Empty if no MCF documents were used.",
+        description="URLs of the MCF pages the answer is based on. "
+        "Empty if no MCF documents were used.",
     )

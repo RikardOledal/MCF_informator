@@ -1,9 +1,11 @@
-from pathlib import Path
-import lancedb
-from backend.constants import DATA_PATH, VECTOR_DATABASE_PATH
-from backend.data_models import MCFArticle
 import textwrap
 import time
+from pathlib import Path
+
+import lancedb
+
+from backend.constants import DATA_PATH, VECTOR_DATABASE_PATH
+from backend.data_models import MCFArticle
 
 
 def parse_markdown(filepath: Path) -> tuple[str, str, str]:
@@ -30,8 +32,10 @@ def parse_markdown(filepath: Path) -> tuple[str, str, str]:
 
 
 def chunk_text(text: str, max_chars: int = 1200) -> list[str]:
-    """Chunk up the texts into parts that are not bigger than max number of characters. Returns a list of strings."""
-    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()] # Splits document into list where 2 line breaks appears
+    """Chunk up the texts into parts that are not bigger than max number of characters.
+    Returns a list of strings."""
+    # Splits document into list where 2 line breaks appears
+    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
     chunks: list[str] = []
     current_chunk = ""
 
@@ -56,9 +60,10 @@ def chunk_text(text: str, max_chars: int = 1200) -> list[str]:
 
 
 def ingest_docs_to_vector_db(
-        input_path: Path | str = DATA_PATH,
-        db_path: Path | str = VECTOR_DATABASE_PATH,
-        batch_size: int = 50) -> None:
+    input_path: Path | str = DATA_PATH,
+    db_path: Path | str = VECTOR_DATABASE_PATH,
+    batch_size: int = 50,
+) -> None:
     """
     Creates or overwrite table in LanceDB.
     Creates chunks to load into Database.

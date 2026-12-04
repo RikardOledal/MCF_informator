@@ -26,6 +26,8 @@ async def query_documentation(query: Prompt) -> RagResponse:
         result = await rag_agent.run(build_prompt(query.prompt, query.history))
     except Exception as e:
         logfire.exception("Agent run failed")
-        raise HTTPException(status_code=502, detail="The assistant could not answer right now.") from e
+        raise HTTPException(
+            status_code=502, detail="The assistant could not answer right now."
+        ) from e
 
     return result.output
