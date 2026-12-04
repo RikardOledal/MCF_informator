@@ -86,6 +86,7 @@ jobs:
                   echo "NVIDIA_API=${{ secrets.NVIDIA_API }}" >> .env
                   echo "COHERE_API_KEY=${{ secrets.COHERE_API_KEY }}" >> .env
                   echo "LOGFIRE_TOKEN=${{ secrets.LOGFIRE_TOKEN }}" >> .env
+                  echo "LOGFIRE_PROMPTS:${{ secrets.LOGFIRE_PROMPTS }}" >> .env
 
             - name: Start backend
               run: docker compose up -d --build backend
