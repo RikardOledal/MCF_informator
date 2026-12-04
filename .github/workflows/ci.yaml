@@ -31,6 +31,7 @@ jobs:
             NVIDIA_API: ${{ secrets.NVIDIA_API }}
             COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
             LOGFIRE_TOKEN: ${{ secrets.LOGFIRE_TOKEN }}
+            LOGFIRE_PROMPTS: ${{ secrets.LOGFIRE_PROMPTS }}
         steps:
             - uses: actions/checkout@v7 # checkouts code in the runner
 
