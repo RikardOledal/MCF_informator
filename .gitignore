@@ -223,8 +223,8 @@ __marimo__/
 .streamlit/secrets.toml
 
 # LanceDB
-*data/lancedb/*
-!*data/lancedb/mcf_articles.lance/_versions
+# *data/lancedb/*
+# !*data/lancedb/mcf_articles.lance/_versions
 
 #test-file json
 *.json
