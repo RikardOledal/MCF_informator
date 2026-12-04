@@ -1,5 +1,8 @@
 from functools import cache
 
+import threading
+from typing import Any
+
 import logfire
 
 FALLBACK_PROMPT = (
@@ -8,10 +11,21 @@ FALLBACK_PROMPT = (
 )
 
 
-@cache
+_VARIABLES: dict[str, Any] = {}
+_LOCK = threading.Lock()
+
+
 def _prompt_variable(name: str, default: str):
-    """Creates the managed variable once per name and reuses it on later calls."""
-    return logfire.var(name=f"prompt__{name}", type=str, default=default)
+    """Creates the managed variable once per name in a thread-safe way."""
+    if name not in _VARIABLES:
+        with _LOCK:
+            if name not in _VARIABLES:
+                _VARIABLES[name] = logfire.var(
+                    name=f"prompt__{name}",
+                    type=str,
+                    default=default,
+                )
+    return _VARIABLES[name]
 
 
 def get_prompt(name: str, default: str = FALLBACK_PROMPT, label: str = "production") -> str:
