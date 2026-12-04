@@ -1,31 +1,48 @@
 import math
+import os
+import threading
 import time
 from functools import lru_cache
 
 import httpx
 
+# Nominatim requires a custom User-Agent that identifies the app
 HEADERS = {
-    "User-Agent": "EDA-skyddsrum/0.1 ((https://github.com/RikardOledal/MCF_informator)"
+    "User-Agent": "MCF-informator/0.1 (https://github.com/RikardOledal/MCF_informator)"
 }
 GEO_URL = "https://nominatim.openstreetmap.org"
 GEOCODE_CACHE_SIZE = 1024  # Nominatim usage policy asks us to cache results
 MCF_URL = "https://inspire.mcf.se/geoserver/skyddsrum/ogc/features/v1/collections/US_civilProtectionSite/items"
 
 
+OSM_ATTRIBUTION = "© OpenStreetMap contributors"
+
+
+def nominatim_enabled() -> bool:
+    """
+    Kill switch required by the Nominatim usage policy: the service must be possible to turn off
+    without a code change. Set NOMINATIM_ENABLED=false in .env and restart to turn it off.
+    """
+    return os.getenv("NOMINATIM_ENABLED", "true").lower() != "false"
+
+
 """
 Timeout function to avoid going over rate limit
+Max 1 request per second in total for all users (Nominatim usage policy)
 """
 
 # took help form LLM with function
 _last_call = 0.0
+_rate_lock = threading.Lock()  # tools run in threads, the lock makes concurrent users wait their turn
 
 
 def _wait_for_nominatim():
     global _last_call
-    wait = 1.1 - (time.monotonic() - _last_call)
-    if wait > 0:
-        time.sleep(wait)
-    _last_call = time.monotonic()
+    with _rate_lock:
+        wait = 1.1 - (time.monotonic() - _last_call)
+        if wait > 0:
+            time.sleep(wait)
+        _last_call = time.monotonic()
 
 
 """

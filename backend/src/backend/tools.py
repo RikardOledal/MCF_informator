@@ -3,7 +3,13 @@ from functools import cache
 import lancedb
 
 from backend.constants import TABLE_NAME, VECTOR_DATABASE_PATH
-from backend.tools_functions import closest_skyddsrum, input_address, skyddsrum_address
+from backend.tools_functions import (
+    OSM_ATTRIBUTION,
+    closest_skyddsrum,
+    input_address,
+    nominatim_enabled,
+    skyddsrum_address,
+)
 
 SHELTER_INFO_URL = "https://www.mcf.se/sv/rad-till-privatpersoner/skyddsrum-utrymning-och-varningssystem/bra-att-veta-om-skyddsrum/"
 SHELTER_MAP_URL = "https://gisapp.msb.se/apps/kartportal/enkel-karta_skyddsrum/"
@@ -43,6 +49,12 @@ def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 1000) -> str:
     Returns the location searched from, the shelter, distance, map links and source URLs.
     Always tell the user which location the search was made from.
     """
+    if not nominatim_enabled():
+        return (
+            "Address search is turned off right now. Tell the user to use MCF's shelter map instead: "
+            f"{SHELTER_MAP_URL}"
+        )
+
     start = input_address(in_address)
     if start is None:
         return f"Can't find address: {in_address}. Ask the user to check the spelling."
@@ -61,6 +73,7 @@ def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 1000) -> str:
         f"Closest skyddsrum: {street_address} (property: {description}), about {distance_m} m away",
         f"Map link to the shelter: {_map_link(lat_c, lon_c)}",
         f"Sources (add to sources): {SHELTER_INFO_URL} , {SHELTER_MAP_URL}",
+        f"Addresses and maps come from OpenStreetMap. End the answer with: Adressdata {OSM_ATTRIBUTION}",
     ]
     if not exact:
         lines.insert(
