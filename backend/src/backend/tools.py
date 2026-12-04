@@ -51,7 +51,8 @@ def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 1000) -> str:
     """
     if not nominatim_enabled():
         return (
-            "Address search is turned off right now. Tell the user to use MCF's shelter map instead: "
+            "Address search is turned off right now. "
+            "Tell the user to use MCF's shelter map instead: "
             f"{SHELTER_MAP_URL}"
         )
 
@@ -63,7 +64,10 @@ def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 1000) -> str:
 
     shelter = closest_skyddsrum(lat_a, lon_a, d_meter=d_meter)
     if shelter is None:
-        return f"Can't find any skyddsrum within {d_meter} m of {searched_from}. Try a larger search radius."
+        return (
+            f"Can't find any skyddsrum within {d_meter} m of {searched_from}. "
+            f"Try a larger search radius."
+        )
 
     lat_c, lon_c, description, distance_m = shelter
     street_address = skyddsrum_address(lat_c, lon_c)
@@ -73,12 +77,14 @@ def retrieve_closest_skyddsrum(in_address: str, d_meter: int = 1000) -> str:
         f"Closest skyddsrum: {street_address} (property: {description}), about {distance_m} m away",
         f"Map link to the shelter: {_map_link(lat_c, lon_c)}",
         f"Sources (add to sources): {SHELTER_INFO_URL} , {SHELTER_MAP_URL}",
-        f"Addresses and maps come from OpenStreetMap. End the answer with: Adressdata {OSM_ATTRIBUTION}",
+        f"Addresses and maps come from OpenStreetMap. End the answer with: "
+        f"Adressdata {OSM_ATTRIBUTION}",
     ]
     if not exact:
         lines.insert(
             0,
             "WARNING: The exact address was not found, only the street. The start point may be "
-            "far from the user's address. Tell the user this and ask for a nearby address or landmark.",
+            "far from the user's address."
+            "Tell the user this and ask for a nearby address or landmark.",
         )
     return "\n".join(lines)

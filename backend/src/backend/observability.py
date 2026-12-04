@@ -1,10 +1,10 @@
 import os
- 
+
 import logfire
 from dotenv import load_dotenv
 from logfire import VariablesOptions
- 
- 
+
+
 def setup_logfire() -> None:
     """
     Configures Logfire once for the whole app.
@@ -21,8 +21,8 @@ def setup_logfire() -> None:
     logfire.instrument_system_metrics()
     logfire.instrument_pydantic_ai()
     logfire.instrument_httpx()
- 
- 
+
+
 if __name__ == "__main__":
     load_dotenv()
     setup_logfire()
