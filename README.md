@@ -29,3 +29,24 @@ MCF_informator/
 ```
 
 ---
+
+## Documentation
+
+For detailed instructions and technical deep dives, see the `documentation/` folder:
+
+- **[Setup & Installation](documentation/setup.md)** — Prerequisites, environment variables (`.env`), running locally with `uv` or Docker Compose.
+- **[Architecture & Data Flow](documentation/architecture.md)** — End-to-end system flow: Firecrawl scraping, chunking, LanceDB ingestion, RAG agent, and API contract.
+- **[Evaluation & Observability](documentation/evals_and_observability.md)** — How `pydantic-evals`, `LLMJudge`, and Logfire are configured and run.
+- **[Deployment & Infrastructure](documentation/deployment.md)** — CI/CD pipelines, Docker builds, and Terraform setup for Azure.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Package Management** | `uv` (workspaces), Python 3.13 |
+| **AI & Retrieval** | Pydantic AI, LanceDB, Cohere Embeddings, Firecrawl |
+| **Backend & Frontend** | FastAPI, Uvicorn, Streamlit |
+| **Observability & Evals** | Pydantic Logfire, `pydantic-evals` |
+| **DevOps & Cloud** | Docker, Docker Compose, GitHub Actions, Terraform, Azure |
