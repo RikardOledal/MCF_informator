@@ -1,6 +1,15 @@
 # bPrepared — MCF Informator
 
-**bPrepared** is an AI-powered assistant designed to answer questions about Swedish civil defence and crisis preparedness. Built as a Retrieval-Augmented Generation (RAG) application, it takes its answers from official guidance provided by **Myndigheten för civil beredskap (MCF)**, helping citizens quickly find reliable information on topics such as home preparedness, shelters, fire safety, and emergency warnings (VMA).
+<table>
+  <tr>
+    <td width="160" valign="top">
+      <img src="documentation/img/bPrepared_bot.png" alt="bPrepared Bot" width="150" />
+    </td>
+    <td width="400" valign="top">
+      <strong>bPrepared</strong> is an AI-powered assistant designed to answer questions about Swedish civil defence and crisis preparedness. Built as a Retrieval-Augmented Generation (RAG) application, it takes its answers from official guidance provided by Myndigheten för civil beredskap (MCF), helping citizens quickly find reliable information on topics such as home preparedness, shelters, fire safety, and emergency warnings (VMA).
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -36,8 +45,6 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 
 - **[Setup & Installation](documentation/setup.md)** — Prerequisites, environment variables (`.env`), running locally with `uv` or Docker Compose.
 - **[Architecture & Data Flow](documentation/architecture.md)** — End-to-end system flow: Firecrawl scraping, chunking, LanceDB ingestion, RAG agent, and API contract.
-- **[Evaluation & Observability](documentation/evals_and_observability.md)** — How `pydantic-evals`, `LLMJudge`, and Logfire are configured and run.
-- **[Deployment & Infrastructure](documentation/deployment.md)** — CI/CD pipelines, Docker builds, and Terraform setup for Azure.
 
 ---
 
