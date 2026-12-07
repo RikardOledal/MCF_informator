@@ -4,14 +4,29 @@ This document describes the system architecture, data ingestion pipeline, agenti
 
 ## Table of Contents
 
-* [1. System Overview](#1-system-overview)
-* [2. Data & Ingestion Pipeline](#2-data--ingestion-pipeline)
-* [3. Backend & Agent Flow](#3-backend--agent-flow)
-* [4. Frontend](#4-frontend)
-* [5. Observability & Evaluations](#5-observability--evaluations)
-* [6. DevOps & Cloud Infrastructure](#6-devops--cloud-infrastructure)
+* [1. Project Structure](#1-project-structure)
+* [2. System Overview](#2-system-overview)
+* [3. Data & Ingestion Pipeline](#3-data--ingestion-pipeline)
+* [4. Backend & Agent Flow](#4-backend--agent-flow)
+* [5. Frontend](#5-frontend)
+* [6. Observability & Evaluations](#6-observability--evaluations)
+* [7. DevOps & Cloud Infrastructure](#7-devops--cloud-infrastructure)
 
-## 1. System Overview
+## 1. Project Structure
+
+```text
+MCF_informator/
+├── backend/          # FastAPI server, Pydantic AI agent, tools, ingestion & LanceDB
+├── frontend/         # Streamlit chat application and UI assets
+├── data/             # Scraped & cleaned MCF Markdown articles
+├── documentation/    # Detailed project documentation (setup, architecture, ops)
+├── dockerfiles/      # Dockerfiles for backend and frontend services
+├── infra/            # Terraform IaC configuration for Azure deployment
+├── tests/            # Automated evaluation suite (pydantic-evals)
+└── .github/          # CI/CD workflows
+```
+
+## 2. System Overview
 
 ![bPrepared System Architecture](img/system_architecture.png)
 
@@ -21,7 +36,7 @@ This document describes the system architecture, data ingestion pipeline, agenti
 2. **Observability & Evals:** All API requests, LLM calls, and tool executions are traced in **Pydantic Logfire**, while **pydantic-evals** continuously scores response quality, language adherence, and prompt-injection resilience.
 3. **DevOps & Cloud:** **GitHub Actions** automates linting, evaluations, and container builds via **Docker**, deploying the services to **Azure** infrastructure provisioned with **Terraform**.
 
-## 2. Data & Ingestion Pipeline
+## 3. Data & Ingestion Pipeline
 
 To ground the assistant in official Swedish crisis preparedness guidance without requiring live web scraping at runtime, the knowledge base is built in two offline stages:
 
@@ -36,7 +51,7 @@ To ground the assistant in official Swedish crisis preparedness guidance without
 * Prepends the article title to each chunk for stronger semantic context.
 * Generates 1024-dimensional embeddings via **Cohere (`embed-multilingual-v3.0`)** and stores them in the `mcf_articles` table in **LanceDB** (`backend/data/lancedb/mcf_articles.lance/`) using the `MCFArticle` schema (`backend/src/backend/data_models.py`).
 
-## 3. Backend & Agent Flow
+## 4. Backend & Agent Flow
 
 The backend is served by **FastAPI** and **Uvicorn** (`backend/src/backend/api.py`) and exposes the primary query endpoint (`POST /rag/query`).
 
@@ -48,7 +63,7 @@ When a user submits a question, the **Pydantic AI** agent (`backend/src/backend/
    * **Shelter Lookup (Nominatim API + MCF API):** For location-based queries (e.g., finding the nearest shelter / *skyddsrum*), the agent geocodes the user's address via **OpenStreetMap Nominatim** and queries the **MCF API** to locate nearby shelters.
 3. **Structured Response:** Returns the grounded answer along with source references back to FastAPI, which responds to the client as JSON.
 
-## 4. Frontend
+## 5. Frontend
 
 The user interface is built with **Streamlit** (`frontend/src/frontend/app.py`):
 
@@ -56,12 +71,12 @@ The user interface is built with **Streamlit** (`frontend/src/frontend/app.py`):
 * Maintains conversation history in `st.session_state`.
 * Sends user prompts to `API_URL/rag/query` (defaulting to `http://localhost:8000` locally, or the Azure backend URL in production) and renders both the assistant's response and cited sources.
 
-## 5. Observability & Evaluations
+## 6. Observability & Evaluations
 
 * **Pydantic Logfire (`backend/src/backend/observability.py`):** Instruments FastAPI, Pydantic AI agent runs, tool calls, latency, and LLM token usage. Also provides centralized prompt variable management.
 * **Automated Evals (`tests/evals.py`):** Uses **pydantic-evals** to run test cases against the live `/rag/query` endpoint, evaluating responses with `LLMJudge` rubrics (factual grounding, language matching, out-of-scope refusal) alongside operational constraints (`MaxDuration`, `MaxModelRequests`).
 
-## 6. DevOps & Cloud Infrastructure
+## 7. DevOps & Cloud Infrastructure
 
 * **Containerization (`dockerfiles/`, `docker-compose.yaml`):** Separate Dockerfiles for `backend` and `frontend` built from the `uv` workspace root. Docker Compose orchestrates both services for local end-to-end testing.
 * **CI/CD (`.github/workflows/`):** GitHub Actions runs **Ruff** linting/formatting checks, executes automated evaluations, and builds/pushes container images.

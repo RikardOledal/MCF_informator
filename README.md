@@ -20,22 +20,6 @@ and emergency warnings (VMA).<br>
 - **Observability & Evals:** End-to-end tracing with **Pydantic Logfire** and automated LLM evaluations via **pydantic-evals**.
 - **Cloud-Ready:** Containerized with **Docker** and provisioned on **Azure** using **Terraform** and **GitHub Actions**.
 
-
-## Project Structure
-
-```text
-MCF_informator/
-├── backend/          # FastAPI server, Pydantic AI agent, tools, ingestion & LanceDB
-├── frontend/         # Streamlit chat application and UI assets
-├── data/             # Scraped & cleaned MCF Markdown articles
-├── documentation/    # Detailed project documentation (setup, architecture, ops)
-├── dockerfiles/      # Dockerfiles for backend and frontend services
-├── infra/            # Terraform IaC configuration for Azure deployment
-├── tests/            # Automated evaluation suite (pydantic-evals)
-└── .github/          # CI/CD workflows
-```
-
-
 ## Documentation
 
 For detailed instructions and technical deep dives, see the `documentation/` folder:
