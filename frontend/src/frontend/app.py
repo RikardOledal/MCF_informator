@@ -78,7 +78,7 @@ def chat() -> None:
 
 
 def layout():
-    st.markdown("# bPrepared")
+    st.markdown("# bPrepared bot")
 
     col_bot, col_chat = st.columns([1, 2], gap="large")
 
