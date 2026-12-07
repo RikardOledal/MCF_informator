@@ -20,7 +20,6 @@ and emergency warnings (VMA).<br>
 - **Observability & Evals:** End-to-end tracing with **Pydantic Logfire** and automated LLM evaluations via **pydantic-evals**.
 - **Cloud-Ready:** Containerized with **Docker** and provisioned on **Azure** using **Terraform** and **GitHub Actions**.
 
----
 
 ## Project Structure
 
@@ -36,7 +35,6 @@ MCF_informator/
 └── .github/          # CI/CD workflows
 ```
 
----
 
 ## Documentation
 
@@ -45,7 +43,6 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 - **[Setup & Installation](documentation/setup.md)** — Prerequisites, environment variables (`.env`), running locally with `uv` or Docker Compose.
 - **[Architecture & Data Flow](documentation/architecture.md)** — End-to-end system flow: Firecrawl scraping, chunking, LanceDB ingestion, RAG agent, and API contract.
 
----
 
 ## Tech Stack
 
