@@ -1,15 +1,15 @@
 variable "resource-group-name" {
-  default = "rg-bPrepared"
+  default = "rg-bprepared"
   type    = string
 }
 
 variable "location" {
   type    = string
-  default = "norwayeast" 
+  default = "switzerlandnorth" 
 }
 
 variable "project_name" {
-  default = "bPrepared"
+  default = "bprepared"
 }
 
 variable "acr_name" {
