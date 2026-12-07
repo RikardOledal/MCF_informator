@@ -1,17 +1,16 @@
 # bPrepared — MCF Informator
 
-<table>
-  <tr>
-    <td width="160" valign="top">
-      <img src="documentation/img/bPrepared_bot.png" alt="bPrepared Bot" width="150" />
-    </td>
-    <td width="400" valign="top">
-      <strong>bPrepared</strong> is an AI-powered assistant designed to answer questions about Swedish civil defence and crisis preparedness. Built as a Retrieval-Augmented Generation (RAG) application, it takes its answers from official guidance provided by Myndigheten för civil beredskap (MCF), helping citizens quickly find reliable information on topics such as home preparedness, shelters, fire safety, and emergency warnings (VMA).
-    </td>
-  </tr>
-</table>
+<img align="left" src="documentation/img/bPrepared_bot.png" alt="bPrepared Bot" width="150" hspace="16"/>
 
----
+**bPrepared** is an AI-powered assistant designed to answer <br>
+questions about Swedish civil defence and crisis preparedness.<br>
+Built as a Retrieval-Augmented Generation (RAG) application,<br>
+it takes its answers from official guidance provided by Myndigheten<br>
+för civil beredskap (MCF), helping citizens quickly find reliable<br>
+information on topics such as home preparedness, shelters, fire safety,<br>
+and emergency warnings (VMA).<br>
+
+<br clear="left"/>
 
 ## Key Features
 
