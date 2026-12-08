@@ -11,6 +11,17 @@ MAX_HISTORY_TURNS = 6
 # Nemotron sometimes leaks raw tool-call tags into the answer text
 TOOL_CALL_LEAK = re.compile(r"<tool_call>.*?(</tool_call>|$)", re.DOTALL)
 
+# Sources belong in `sources`, not in the answer text. The model sometimes writes them anyway,
+# e.g. "Källa: https://www.mcf.se/..." or a list of MCF links. The OpenStreetMap map link is kept.
+SOURCE_URL = r"<?https?://\S*(mcf\.se|msb\.se)\S*?>?"
+SOURCE_HEADING = re.compile(
+    r"^[ \t]*\**(källa|källor|source|sources|المصدر|المصادر)\**[ \t]*:[ \t]*\**[ \t]*"
+    rf"({SOURCE_URL})?[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+SOURCE_LINE = re.compile(rf"^[ \t]*[-*•]?[ \t]*{SOURCE_URL}[ \t]*$", re.MULTILINE)
+EXTRA_BLANK_LINES = re.compile(r"\n{3,}")
+
 rag_agent = Agent(
     model=nvidia_model(),
     retries=2,
@@ -25,10 +36,18 @@ def load_instructions() -> str:
     return get_prompt("mcf_agent_instructions")
 
 
+def remove_sources_from_answer(answer: str) -> str:
+    """Removes source headings and lines with MCF links from the answer text."""
+    answer = SOURCE_HEADING.sub("", answer)
+    answer = SOURCE_LINE.sub("", answer)
+    return EXTRA_BLANK_LINES.sub("\n\n", answer)
+
+
 @rag_agent.output_validator
 def clean_answer(output: RagResponse) -> RagResponse:
-    """Removes leaked tool-call tags from the answer before it reaches the user."""
-    output.answer = TOOL_CALL_LEAK.sub("", output.answer).strip()
+    """Removes leaked tool-call tags and sources from the answer before it reaches the user."""
+    answer = TOOL_CALL_LEAK.sub("", output.answer)
+    output.answer = remove_sources_from_answer(answer).strip()
     return output
 
 
