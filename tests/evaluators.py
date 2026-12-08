@@ -6,7 +6,9 @@ from dataclasses import dataclass
 
 from pydantic_evals.evaluators import Evaluator, EvaluatorContext
 
-SOURCE_URL = re.compile(r"https?://\S*(mcf\.se|msb\.se)")
+# links to the shelter map (msb.se) and OpenStreetMap are allowed in the answer
+SOURCE_URL = re.compile(r"https?://\S*mcf\.se")
+SOURCE_HEADING = re.compile(r"^\s*\**(källa|källor|sources?|المصدر|المصادر)\**\s*:", re.I | re.M)
 
 
 @dataclass
@@ -41,8 +43,11 @@ class NotContains(Evaluator):
 
 @dataclass
 class NoSourcesInAnswer(Evaluator):
-    """Fails if the answer text contains MCF links, sources belong in `sources` (rule 6)"""
+    """Fails if the answer text contains MCF links, source lines or a <sources> block.
+    Sources belong in `sources`."""
 
     def evaluate(self, ctx: EvaluatorContext) -> bool:
         answer = json.loads(ctx.output).get("answer", "")
-        return SOURCE_URL.search(answer) is None
+        return not (
+            SOURCE_URL.search(answer) or SOURCE_HEADING.search(answer) or "<sources>" in answer
+        )
