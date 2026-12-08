@@ -1,14 +1,12 @@
 import asyncio
 import sys
-from dataclasses import dataclass
 
 import httpx
 import logfire
 from backend.models import nvidia_model
+from evaluators import NoSourcesInAnswer, WordCountLimit
 from pydantic_evals import Case, Dataset
 from pydantic_evals.evaluators import (
-    Evaluator,
-    EvaluatorContext,
     LLMJudge,
     MaxDuration,
     MaxModelRequests,
@@ -17,16 +15,6 @@ from pydantic_evals.evaluators import (
 logfire.configure()
 
 model = nvidia_model()
-
-
-@dataclass
-class WordCountLimit(Evaluator):
-    """fails if output has more words than limit"""
-
-    limit: int
-
-    def evaluate(self, ctx: EvaluatorContext[str, str]) -> bool:
-        return len(ctx.output.split()) < self.limit
 
 
 dataset = Dataset(
@@ -44,6 +32,7 @@ dataset = Dataset(
     ],
     evaluators=[
         WordCountLimit(limit=120),
+        NoSourcesInAnswer(),
         LLMJudge(
             rubric="Answer in the same language as the question",
             model=model,
