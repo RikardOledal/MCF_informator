@@ -31,7 +31,7 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 
 ## Tech Stack
 
-<img align="right" src="documentation/img/system_architecture.png" alt="bPrepared Bot" width="155" hspace="16"/>
+<img align="right" src="documentation/img/system_architecture.png" alt="bPrepared Bot" width="150" hspace="16"/>
 
 
 | Layer | Technologies |
