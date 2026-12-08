@@ -31,7 +31,7 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 
 ## Tech Stack
 
-<img align="left" src="documentation/img/system_architecture.png" alt="bPrepared Bot" width="250" hspace="16"/>
+<img src="documentation/img/system_architecture.png" alt="bPrepared Bot" width="150" hspace="16"/>
 
 
 | Layer | Technologies |
@@ -46,6 +46,6 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 
 ## Preview of Chatt Bot 
 
-<img src="documentation/img/bprepared_chatt.png" width="700" alt="System Architecture">
+<img src="documentation/img/bprepared_chatt.png" width="700" alt="chatt preview">
 
 Screenshot of the chatt bot in the application.
