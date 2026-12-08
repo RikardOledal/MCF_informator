@@ -20,6 +20,7 @@ and emergency warnings (VMA).<br>
 - **Observability & Evals:** End-to-end tracing with **Pydantic Logfire** and automated LLM evaluations via **pydantic-evals**.
 - **Cloud-Ready:** Containerized with **Docker** and provisioned on **Azure** using **Terraform** and **GitHub Actions**.
 
+
 ## Documentation
 
 For detailed instructions and technical deep dives, see the `documentation/` folder:
@@ -30,10 +31,21 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 
 ## Tech Stack
 
+<img align="right" src="documentation/img/system_architecture.png" alt="bPrepared Bot" width="150" hspace="16"/>
+
+
 | Layer | Technologies |
 | :--- | :--- |
 | **Package Management** | `uv` (workspaces), Python 3.13 |
 | **AI & Retrieval** | Pydantic AI, LanceDB, Cohere Embeddings, Firecrawl |
 | **Backend & Frontend** | FastAPI, Uvicorn, Streamlit |
 | **Observability & Evals** | Pydantic Logfire, `pydantic-evals` |
-| **DevOps & Cloud** | Docker, Docker Compose, GitHub Actions, Terraform, Azure |
+| **DevOps & Cloud** | Docker, Docker Compose, GitHub Actions, Terraform, Azure | 
+
+<br>
+
+## Preview of Chatt Bot 
+
+<img src="documentation/img/bPrepared_chatt.png" width="700" alt="chatt preview">
+
+Screenshot of the chatt bot in the application.
