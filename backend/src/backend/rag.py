@@ -16,13 +16,15 @@ TOOL_CALL_LEAK = re.compile(r"<tool_call>.*?(</tool_call>|$)", re.DOTALL)
 # Links to the shelter map (msb.se) and OpenStreetMap are allowed in the answer and kept.
 SOURCE_URL = r"<?https?://\S*mcf\.se\S*?>?"
 SOURCE_HEADING_LINE = re.compile(
-    r"^[ \t]*\**(källa|källor|source|sources|المصدر|المصادر)\**[ \t]*:.*$",
+    r"^[ \t]*\**(källa|källor|sidor som användes|source|sources|المصدر|المصادر)\**[ \t]*:.*$",
     re.IGNORECASE | re.MULTILINE,
 )
 SOURCE_LINE = re.compile(rf"^[ \t]*[-*•]?[ \t]*{SOURCE_URL}[ \t]*$", re.MULTILINE)
 SOURCES_BLOCK = re.compile(r"<sources>(.*?)(</sources>|$)", re.DOTALL | re.IGNORECASE)
 URL = re.compile(r"https?://[^\s\"'\]<>,]+")
 EXTRA_BLANK_LINES = re.compile(r"\n{3,}")
+# a short last line ending with ":" is left over when the links under it were removed
+DANGLING_LAST_LINE = re.compile(r"\n[^\n]{0,60}:[ \t]*$")
 
 rag_agent = Agent(
     model=nvidia_model(),
@@ -57,6 +59,7 @@ def remove_sources_from_answer(answer: str) -> str:
     """Removes source lines ("Källa: ...") and lines with only an MCF link from the answer."""
     answer = SOURCE_HEADING_LINE.sub("", answer)
     answer = SOURCE_LINE.sub("", answer)
+    answer = DANGLING_LAST_LINE.sub("", answer.rstrip())
     return EXTRA_BLANK_LINES.sub("\n\n", answer)
 
 
