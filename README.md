@@ -44,7 +44,7 @@ For detailed instructions and technical deep dives, see the `documentation/` fol
 
 <br>
 
-## Image of Chatt Bot 
+## Preview of Chatt Bot 
 
 <img src="documentation/img/bprepared_chatt.png" width="700" alt="System Architecture">
 
